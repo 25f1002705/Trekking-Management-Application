@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-2">
+    
+    <!-- Top Header Row -->
+    <div class="row mb-4 border-bottom pb-2 align-items-center">
+        <div class="col-md-8">
+            <h2>Admin Control Panel</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content Row -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm p-4 border-0">
+                <h4>System Overview</h4>
+                <p class="text-muted">Welcome back, Admin. Use the navigation panel on the left to control your application variables.</p>
+                <hr>
+                
+                <!-- Statistics Metric Cards -->
+                <div class="row">
+                    <div class="col-sm-6 col-lg-4 mb-3">
+                        <div class="card bg-primary text-white text-center p-3 shadow-sm">
+                            <h6>Total Treks</h6>
+                            <h3>{{ stats.treks }}</h3>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4 mb-3">
+                        <div class="card bg-success text-white text-center p-3 shadow-sm">
+                            <h6>Active Bookings</h6>
+                            <h3>{{ stats.bookings }}</h3>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

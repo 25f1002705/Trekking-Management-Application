@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if trek %}Edit Trek{% else %}Add Trek{% endif %} - Trekfeel Admin{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <div class="card shadow-sm border-0 p-4 bg-white rounded-3 mx-auto" style="max-width: 800px;">
+        <h3 class="fw-bold mb-4 text-success">{% if trek %}Edit Trek: {{ trek.name }}{% else %}Add New Trek{% endif %}</h3>
+        
+        <form method="POST" action="{% if trek %}{{ url_for('admin.route_edit_trek', trek_id=trek.id) }}{% else %}{{ url_for('admin.route_add_trek') }}{% endif %}">
+            
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Trek Name</label>
+                <input type="text" class="form-control" name="trek_name" value="{{ trek.name if trek else '' }}" placeholder="Enter trek name" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Location</label>
+                    <input type="text" class="form-control" name="location" value="{{ trek.location if trek else '' }}" placeholder="e.g. Himalayas, Nepal" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Difficulty</label>
+                    <select class="form-select" name="difficulty" required>
+                        <option value="" disabled>-- Select Difficulty --</option>
+                        <option value="Easy" {% if trek and trek.difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+                        <option value="Moderate" {% if trek and trek.difficulty == 'Moderate' %}selected{% endif %}>Moderate</option>
+                        <option value="Hard" {% if trek and trek.difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Duration (Days)</label>
+                    <input type="number" class="form-control" name="duration" value="{{ trek.duration_days if trek else '' }}" placeholder="e.g. 5" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Total Slots</label>
+                    <input type="number" class="form-control" name="slots" value="{{ trek.total_slots if trek else '' }}" placeholder="e.g. 20" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Start Date</label>
+                    <input type="date" class="form-control" name="start_date" value="{{ trek.start_date if trek else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">End Date</label>
+                    <input type="date" class="form-control" name="end_date" value="{{ trek.end_date if trek else '' }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Assign Staff</label>
+                    <select class="form-select" name="assigned_staff">
+                        <option value="">-- Choose Staff Guide --</option>
+                        {% for s in staff_members %}
+                        <option value="{{ s.id }}" {% if trek and trek.assigned_staff_id == s.id %}selected{% endif %}>{{ s.full_name or s.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Status</label>
+                    <select class="form-select" name="status" required>
+                        <option value="Open" {% if trek and trek.status == 'Open' %}selected{% endif %}>Open</option>
+                        <option value="Upcoming" {% if trek and trek.status == 'Upcoming' %}selected{% endif %}>Upcoming</option>
+                        <option value="Closed" {% if trek and trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea class="form-control" name="description" rows="2" placeholder="Brief summary of the trek...">{{ trek.description if trek else '' }}</textarea>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ url_for('admin.handle_trek_management') }}" class="btn btn-light px-4">Cancel</a>
+                <button type="submit" class="btn btn-success px-4 fw-bold">{% if trek %}Save Changes{% else %}Create Trek{% endif %}</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Treks - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <!-- Top Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">Treks Management</h2>
+        <a href="{{ url_for('admin.route_add_trek') }}" class="btn btn-success fw-bold">
+            + Add New Trek
+        </a>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Card Container -->
+    <div class="card shadow-sm border-0 p-4 bg-white rounded-3">
+        
+        <!-- Search Bar -->
+        <form method="GET" action="{{ url_for('admin.handle_trek_management') }}" class="row mb-4">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" name="search_query" class="form-control" placeholder="Search trek name...">
+                    <button type="submit" class="btn btn-outline-success">Search</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Data Table -->
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Trek Name</th>
+                        <th>Location</th>
+                        <th>Difficulty</th>
+                        <th>Slots</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if treks %}
+                        {% for trek in treks %}
+                        <tr>
+                            <td>#{{ trek.id }}</td>
+                            <td class="fw-semibold text-dark">{{ trek.name }}</td>
+                            <td>{{ trek.location }}</td>
+                            <td>
+                                <span class="badge {% if trek.difficulty == 'Hard' %}bg-danger{% elif trek.difficulty == 'Moderate' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">
+                                    {{ trek.difficulty or 'Moderate' }}
+                                </span>
+                            </td>
+                            <td>{{ trek.available_slots }} / {{ trek.total_slots }}</td>
+                            <td>
+                                <span class="badge {% if trek.status == 'Open' %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ trek.status or 'Open' }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ url_for('admin.route_edit_trek', trek_id=trek.id) }}" class="btn btn-sm btn-outline-primary px-3 me-1">Edit</a>
+                                
+                                <form action="{{ url_for('admin.route_delete_trek', trek_id=trek.id) }}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger px-2">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">
+                                No trek expeditions found. Click "+ Add New Trek" to create one.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

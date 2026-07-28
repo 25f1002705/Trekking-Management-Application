@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Staff - Admin Portal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Staff Management Terminal</h2>
+            <p class="text-muted mb-0">Review pending applications, inspect approved guides, or check blacklisted accounts.</p>
+        </div>
+        <a href="{{ url_for('admin.route_admin_dashboard') }}" class="btn btn-secondary btn-sm">← Back to Dashboard</a>
+    </div>
+
+    <div class="d-flex gap-2 mb-4">
+        <a href="{{ url_for('admin.route_manage_staff', tab='pending') }}" 
+            class="btn {% if active_tab == 'pending' %}btn-success{% else %}btn-outline-success{% endif %} fw-bold">
+            Pending Requests
+        </a>
+        <a href="{{ url_for('admin.route_manage_staff', tab='approved') }}" 
+            class="btn {% if active_tab == 'approved' %}btn-success{% else %}btn-outline-success{% endif %} fw-bold">
+            Approved Staff
+        </a>
+        <a href="{{ url_for('admin.route_manage_staff', tab='blacklisted') }}" 
+            class="btn {% if active_tab == 'blacklisted' %}btn-success{% else %}btn-outline-success{% endif %} fw-bold">
+            Blacklisted
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        <h4 class="fw-bold text-success mb-3 text-capitalize">{{ active_tab }} Staff Directory</h4>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for staff in staff_list %}
+                    <tr>
+                        <td>#{{ staff.id }}</td>
+                        <td class="fw-semibold">{{ staff.full_name }}</td>
+                        <td>{{ staff.username }}</td>
+                        <td>{{ staff.email }}</td>
+                        <td>
+                            <span class="badge {% if staff.status == 'approved' or staff.status == 'active' %}bg-success{% elif staff.status == 'blacklisted' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                {{ staff.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                {% if active_tab == 'pending' %}
+                                <form action="{{ url_for('admin.update_staff_status', sid=staff.id, action='approve') }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                                <form action="{{ url_for('admin.update_staff_status', sid=staff.id, action='reject') }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                                {% elif active_tab == 'approved' %}
+                                <form action="{{ url_for('admin.update_staff_status', sid=staff.id, action='blacklist') }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Blacklist</button>
+                                </form>
+                                {% elif active_tab == 'blacklisted' %}
+                                <form action="{{ url_for('admin.update_staff_status', sid=staff.id, action='approve') }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Restore / Approve</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No staff records found under {{ active_tab }}.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

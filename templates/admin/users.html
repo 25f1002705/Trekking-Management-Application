@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}System Users & Bookings - Trekfeel Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-2">
+    
+    <!-- Header Section -->
+    <div class="row mb-4 border-bottom pb-2 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold" style="color: rgb(4, 46, 4);">User & Itinerary Directory</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-success fs-6 px-3 py-2">Role Control Terminal</span>
+        </div>
+    </div>
+
+    <!-- Main Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 p-4 bg-white">
+                <h4 class="mb-3 text-secondary">Registered Travelers & Active Bookings</h4>
+                <hr>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark" style="background-color: #042e04;">
+                            <tr>
+                                <th>User ID</th>
+                                <th>Traveler Full Name</th>
+                                <th>Username</th>
+                                <th>Contact Number</th>
+                                <th>Assigned Trek Destination</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if users %}
+                                {% for u in users %}
+                                <tr>
+                                    <td>#{{ u.id }}</td>
+                                    <td class="fw-bold">{{ u.full_name }}</td>
+                                    <td>@{{ u.username }}</td>
+                                    <td>{{ u.phone or 'Not Provided' }}</td>
+                                    <td>
+                                        {% if u.my_bookings %}
+                                            <ul class="list-unstyled m-0">
+                                                {% for booking in u.my_bookings %}
+                                                    <li class="mb-1">
+                                                        <span class="badge bg-success px-2 py-1">
+                                                            🏔️ {{ booking.trek.name if booking.trek else 'Trek Expedition' }} 
+                                                            <small class="fw-normal">({{ booking.trek.location if booking.trek else 'Unknown Location' }})</small>
+                                                        </span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            <span class="text-muted small fst-italic">No active treks booked</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge {% if u.status == 'active' or u.status == 'Approved' %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {{ u.status | capitalize }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        No registered user accounts found in the database.
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

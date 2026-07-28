@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}System Search Terminal - Trekfeel Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-2">
+    
+    <!-- Top Header Row -->
+    <div class="row mb-4 border-bottom pb-2 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold" style="color: rgb(4, 46, 4);">Global Admin Search Console</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-success fs-6 px-3 py-2">Query Engine Active</span>
+        </div>
+    </div>
+
+    <!-- Search Input Form Card -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 p-4" style="background-color: rgba(242, 248, 244, 0.95);">
+                <form method="GET" action="{{ url_for('admin.route_admin_search') }}">
+                    <label for="search_query" class="form-label fw-semibold mb-2 text-dark">Search Database Records (Treks, Staff, Users, Bookings):</label>
+                    <div class="input-group input-group-lg">
+                        <input type="text" id="search_query" name="q" value="{{ query|default('') }}" class="form-control border-success shadow-none" placeholder="Type keyword (e.g., Everest, John, Rahul)..." required>
+                        <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #042e04;">
+                            Execute Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Results Display Section -->
+    {% if query is not none %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 p-4 bg-white">
+                <h4 class="mb-3 text-secondary">Search Results for: <span class="text-dark fw-bold">"{{ query }}"</span></h4>
+                <hr>
+
+                <!-- Treks Results Matching -->
+                <div class="mb-4">
+                    <h5 class="text-success fw-bold">Matching Treks ({{ treks|length }})</h5>
+                    {% if treks %}
+                        <div class="table-responsive mt-2">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark" style="background-color: #042e04;">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Location</th>
+                                        <th>Difficulty</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for trek in treks %}
+                                    <tr>
+                                        <td>#{{ trek.id }}</td>
+                                        <td class="fw-semibold">{{ trek.name }}</td>
+                                        <td>{{ trek.location }}</td>
+                                        <td><span class="badge bg-secondary">{{ trek.difficulty }}</span></td>
+                                        <td><span class="badge bg-success">{{ trek.status }}</span></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted small ps-2">No matching treks found.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Users & Staff Results Matching -->
+                <div class="mb-2">
+                    <h5 class="text-success fw-bold"> Matching Users & Staff ({{ users|length }})</h5>
+                    {% if users %}
+                        <div class="table-responsive mt-2">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark" style="background-color: #042e04;">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Full Name</th>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for usr in users %}
+                                    <tr>
+                                        <td>#{{ usr.id }}</td>
+                                        <td class="fw-semibold">{{ usr.full_name }}</td>
+                                        <td>@{{ usr.username }}</td>
+                                        <td><span class="badge bg-info text-dark">{{ usr.role | capitalize }}</span></td>
+                                        <td><span class="badge bg-success">{{ usr.status }}</span></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted small ps-2">No matching users or staff found.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
