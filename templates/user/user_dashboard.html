@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Top Welcome Banner -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Welcome, {{ session.get('username', 'Trekker') }}!</h2>
+            <p class="text-muted mb-0">Trekking Management Application</p>
+        </div>
+    </div>
+
+    <!-- Available Treks Section (Shows top 3 entries from admin input) -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="card-title fw-bold text-dark mb-3">Available Treks</h4>
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trek Name</th>
+                            <th>Location</th>
+                            <th>Difficulty</th>
+                            <th>Duration</th>
+                            <th>Available Slots</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in open_treks[:3] %}
+                        <tr>
+                            <td>{{ t.name }}</td>
+                            <td>{{ t.location }}</td>
+                            <td>{{ t.difficulty }}</td>
+                            <td>{{ t.duration_days }} Days</td>
+                            <td>{{ t.available_slots }}</td>
+                            <td class="text-end">
+                                <a href="{{ url_for('user.user_trek_detail', tid=t.id) }}" class="btn btn-primary btn-sm">Book Now</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No treks added by admin yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Section (Shows latest booking preview row) -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title fw-bold text-dark mb-3">My Bookings</h4>
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trek ID</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in my_bookings[:1] %}
+                        <tr>
+                            <td>{{ b.trek_id }}</td>
+                            <td>{{ b.status }}</td>
+                            <td class="text-end">
+                                <a href="{{ url_for('user.user_bookings') }}" class="btn btn-secondary btn-sm">View Details</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">No bookings found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

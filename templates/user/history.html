@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Trekking History - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Completed Trek History</h2>
+            <p class="text-muted mb-0">Review all your successfully finished expeditions and past adventures.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('user.user_dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trek Name</th>
+                            <th>Trek Dates</th>
+                            <th>Completed On</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# Loops through completed bookings/history records from the database #}
+                        {% for booking, trek in history_records %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ trek.name }}</td>
+                            <td>{{ trek.start_date or 'TBD' }} - {{ trek.end_date or 'TBD' }}</td>
+                            <td>{{ booking.completed_date or 'Finished' }}</td>
+                            <td>
+                                <span class="badge bg-primary">Completed</span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">No completed trekking history found yet. Keep exploring!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

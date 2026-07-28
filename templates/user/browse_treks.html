@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Treks - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <!-- Top Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">Explore Available Treks</h2>
+    </div>
+
+    <!-- Treks Grid Listing -->
+    <div class="row">
+        {% if treks %}
+            {% for trek in treks %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100 bg-white rounded-3">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="fw-bold text-success mb-0">{{ trek.name }}</h4>
+                                <span class="badge {% if trek.difficulty == 'Hard' %}bg-danger{% elif trek.difficulty == 'Moderate' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">
+                                    {{ trek.difficulty or 'Moderate' }}
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-3">📍 {{ trek.location }}</p>
+                            <p class="text-dark mb-3">{{ trek.description or 'No description provided.' }}</p>
+                        </div>
+
+                        <div>
+                            <ul class="list-unstyled small text-muted mb-3">
+                                <li><strong>Duration:</strong> {{ trek.duration_days }} Days</li>
+                                <li><strong>Available Slots:</strong> {{ trek.available_slots }} / {{ trek.total_slots }}</li>
+                                <li><strong>Dates:</strong> {{ trek.start_date or 'TBD' }} to {{ trek.end_date or 'TBD' }}</li>
+                            </ul>
+
+                            <!-- Booking Form Action -->
+                            <form action="{{ url_for('user.book_trek', tid=trek.id) }}" method="POST">
+                                <button type="submit" class="btn btn-success w-15 fw-bold {% if trek.available_slots <= 0 or trek.status != 'Open' %}disabled{% endif %}">
+                                    {% if trek.status != 'Open' %}Closed{% elif trek.available_slots <= 0 %}Sold Out{% else %}Book Trek{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card shadow-sm border-0 p-5 text-center bg-white rounded-3">
+                    <p class="text-muted mb-0">No active trek expeditions available at the moment. Please check back later!</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

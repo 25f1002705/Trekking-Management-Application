@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">My Bookings</h2>
+            <p class="text-muted mb-0">Review all your active, completed, or canceled trekking expeditions.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('user.user_dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Full Bookings Table Card -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trek Name</th>
+                            <th>Booking Date</th>
+                            <th>Trek Dates</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# Loops through all joined bookings and treks associated with the user #}
+                        {% for booking, trek in all_bookings %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ trek.name }}</td>
+                            <td>{{ booking.booking_date or 'Recent' }}</td>
+                            <td>{{ trek.start_date or 'TBD' }} - {{ trek.end_date or 'TBD' }}</td>
+                            <td>
+                                {% if booking.status == 'Booked' %}
+                                    <span class="badge bg-success">Booked</span>
+                                {% elif booking.status == 'Completed' %}
+                                    <span class="badge bg-primary">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ url_for('user.user_booking_detail', bid=booking.id) }}" class="btn btn-outline-dark btn-sm px-3">View Details</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">You have not booked any treks yet. Explore available tracks from your dashboard!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
