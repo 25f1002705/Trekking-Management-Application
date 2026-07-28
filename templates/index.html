@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to TrekFeel - Adventure Awaits</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Hero Landing Section -->
+    <div class="text-white d-flex align-items-center justify-content-center text-center" style="background: linear-gradient(rgba(11, 19, 43, 0.65), rgba(11, 19, 43, 0.85)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80') no-repeat center center; background-size: cover; min-height: 100vh; position: relative;">
+        <div class="container px-4 py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    
+                    <!-- Top Right Navigation Buttons (Floating inside hero) -->
+                    <div class="position-absolute top-0 end-0 p-4 d-flex gap-2">
+                        <a href="{{ url_for('auth.login_portal') }}" class="btn btn-outline-light px-4 fw-semibold">Login</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-success px-4 fw-semibold">Sign Up</a>
+                    </div>
+
+                    <!-- Badge Notification -->
+                    <span class="badge bg-success bg-opacity-75 text-light px-3 py-2 rounded-pill mb-3 fw-semibold text-uppercase">
+                        🏔️ Season 2026 Expeditions Now Open
+                    </span>
+                    
+                    <!-- Main Catchy Headline -->
+                    <h1 class="display-3 fw-bold mb-3">
+                        Where Peak Dreams <span class="text-success">Meet Reality</span>
+                    </h1>
+                    
+                    <!-- Inspiring Subtext Message -->
+                    <p class="lead text-light mb-4 fs-5 fw-light mx-auto" style="max-width: 700px;">
+                        Explore breathtaking trails, connect with certified expert guides, and manage your trekking journey seamlessly—all in one place. Your next great adventure starts right here.
+                    </p>
+                    
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
