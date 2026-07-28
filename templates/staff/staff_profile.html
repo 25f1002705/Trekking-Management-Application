@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Profile - Trekfeel{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <div class="card shadow-sm border-0 p-4 bg-white rounded-3 mx-auto" style="max-width: 600px;">
+        <h3 class="fw-bold text-success mb-4">Staff Profile Settings</h3>
+        
+        <form method="POST" action="{{ url_for('staff.staff_profile') }}">
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold">Full Name</label>
+                <input type="text" class="form-control bg-light" value="{{ staff_user.full_name }}" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold">Username</label>
+                <input type="text" class="form-control bg-light" value="{{ staff_user.username }}" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold">Email Address</label>
+                <input type="email" class="form-control" name="email" value="{{ staff_user.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold">Contact Number</label>
+                <input type="text" class="form-control" name="phone" value="{{ staff_user.phone or '' }}" placeholder="Enter your contact number">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-muted small fw-bold">Account Role</label>
+                <p>
+                    <span class="badge bg-success fs-6 text-uppercase">{{ staff_user.role }}</span>
+                </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <a href="{{ url_for('staff.staff_dashboard') }}" class="btn btn-outline-secondary px-4">Back to Dashboard</a>
+                <button type="submit" class="btn btn-success px-4 fw-bold">Save Changes</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

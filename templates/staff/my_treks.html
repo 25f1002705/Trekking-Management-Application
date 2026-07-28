@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}My Assigned Treks - Trekfeel Staff{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">My Assigned Treks</h2>
+            <p class="text-muted mb-0">View and manage expeditions assigned to your leadership.</p>
+        </div>
+        <a href="{{ url_for('staff.staff_dashboard') }}" class="btn btn-outline-secondary px-3">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Treks Table Card -->
+    <div class="card shadow-sm border-0 p-4 bg-white rounded-3">
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Trek Name</th>
+                        <th>Location</th>
+                        <th>Difficulty</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if treks %}
+                        {% for trek in treks %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ trek.name }}</td>
+                            <td>{{ trek.location }}</td>
+                            <td>
+                                <span class="badge {% if trek.difficulty == 'Hard' %}bg-danger{% elif trek.difficulty == 'Moderate' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">
+                                    {{ trek.difficulty or 'Moderate' }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge {% if trek.status == 'Open' %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ trek.status }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ url_for('staff.manage_trek', tid=trek.id) }}" class="btn btn-sm btn-outline-success fw-semibold px-3">
+                                    Manage Trek
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">
+                                You currently have no treks assigned to you.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

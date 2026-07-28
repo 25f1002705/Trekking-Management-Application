@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Assigned Participants - Trekfeel Staff{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Participant Directory</h2>
+            <p class="text-muted mb-0">View all enrolled users across your assigned tracks.</p>
+        </div>
+        <a href="{{ url_for('staff.staff_dashboard') }}" class="btn btn-secondary btn-sm">← Back to Dashboard</a>
+    </div>
+
+    {# Loops through each assigned trek and its respective list of participants #}
+    {% for trek, participants in trek_participants_list %}
+    <div class="card p-4 shadow-sm border-0 mb-4">
+        <h4 class="fw-bold text-success mb-2">{{ trek.name }} <span class="text-muted fs-6">({{ trek.location }})</span></h4>
+        <p class="text-muted small mb-3">Schedule: {{ trek.start_date or 'TBD' }} to {{ trek.end_date or 'TBD' }}</p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking, user in participants %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ booking.booking_date.strftime('%Y-%m-%d') if booking.booking_date else 'Recent' }}</td>
+                        <td><span class="badge bg-info text-dark">{{ booking.status }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-3">No participants registered for this track yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="card p-5 text-center border-0 shadow-sm">
+        <h5 class="text-muted">No tracks are currently assigned to you.</h5>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
